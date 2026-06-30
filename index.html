@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Meta tags para compatibilidad móvil universal -->
+    <meta name="theme-color" content="#fdfbf7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <title>Lismarve Rodríguez - Portafolio</title>
+
+    <!-- Librerías Externas -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Configuración de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+                        serif: ['ui-serif', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos Personalizados y Animaciones -->
+    <style>
+        /* Animaciones para scroll de AOS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animaciones continuas (Dinamismo Constante) */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 3s;
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-spin-slow {
+            animation: spin-slow 20s linear infinite;
+        }
+
+        /* Animación para el Banner de Marcas */
+        @keyframes marquee {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-content {
+            display: inline-flex;
+            animation: marquee 25s linear infinite;
+            will-change: transform;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        /* Pausar solo en dispositivos con mouse real (no en touch) */
+        @media (hover: hover) and (pointer: fine) {
+            .marquee-container:hover .marquee-content {
+                animation-play-state: paused;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Ajustes para exportar a PDF: elimina animaciones y fondos raros */
+        @media print {
+            body {
+                background-color: white;
+            }
+
+            .print\:hidden {
+                display: none !important;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+
+            [data-aos],
+            .animate-float,
+            .animate-spin-slow {
+                opacity: 1 !important;
+                transform: translate(0) scale(1) !important;
+                animation: none !important;
+            }
+
+            .print-bg-fix {
+                background-color: white !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#fdfbf7] text-stone-800 font-sans selection:bg-stone-300 relative overflow-x-hidden">
+
+    <!-- Navegación Fija -->
+    <nav class="fixed top-0 w-full bg-[#fdfbf7]/90 backdrop-blur-md z-50 border-b border-stone-200 print:hidden"
+        data-aos="fade-down" data-aos-duration="800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="font-serif font-bold text-xl tracking-tight relative">
+                LR.
+                <span class="absolute -top-1 -right-2 w-2 h-2 bg-rose-300 rounded-full animate-pulse"></span>
+            </span>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <button onclick="scrollToSection('inicio')"
+                    class="hover:text-stone-500 transition-colors">Inicio</button>
+                <button onclick="scrollToSection('sobre-mi')" class="hover:text-stone-500 transition-colors">Sobre
+                    Mí</button>
+                <button onclick="scrollToSection('experiencia')"
+                    class="hover:text-stone-500 transition-colors">Experiencia</button>
+                <button onclick="scrollToSection('skills')"
+                    class="hover:text-stone-500 transition-colors">Skills</button>
+                <button onclick="scrollToSection('contacto')"
+                    class="hover:text-stone-500 transition-colors">Contacto</button>
+            </div>
+            <div class="flex items-center gap-4">
+
+                <button id="lang-toggle" onclick="toggleLanguage()" class="flex items-center justify-center bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold w-10 h-10 rounded-full transition-colors duration-300 mr-2 shadow-sm">
+                    EN
+                </button>
+
+                <a href="./CV_Lismarve_Rodriguez.pdf" target="_blank" rel="noopener noreferrer"
+                    class="hidden md:flex items-center gap-2 text-stone-600 hover:text-stone-900 text-sm font-medium transition-colors"
+                    title="Ver/Descargar Portafolio en PDF">
+                    <i data-lucide="download" class="w-4 h-4"></i> PDF
+                </a>
+                <button onclick="scrollToSection('contacto')"
+                    class="bg-stone-900 text-white px-5 py-2 rounded-full text-sm hover:bg-stone-700 transition-colors shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-300">
+                    Hablemos
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Decoración Gráfica de Fondo -->
+    <div
+        class="fixed top-20 right-10 pointer-events-none opacity-20 -z-10 animate-spin-slow print:hidden text-stone-400">
+        <i data-lucide="asterisk" class="w-32 h-32"></i>
+    </div>
+    <div class="fixed bottom-40 left-10 pointer-events-none opacity-20 -z-10 animate-float print:hidden text-stone-400">
+        <i data-lucide="sparkle" class="w-24 h-24"></i>
+    </div>
+
+    <!-- Contenedor principal -->
+    <main class="pt-24 pb-12 px-6 max-w-6xl mx-auto space-y-24">
+
+        <!-- PORTADA / HERO -->
+        <section id="inicio" class="min-h-[75vh] flex flex-col justify-center relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 relative z-10" data-aos="fade-right" data-aos-duration="1000">
+                    <div
+                        class="inline-block bg-stone-200 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase shadow-sm">
+                        Portafolio 2026
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-serif font-medium leading-tight relative">
+                        Lismarve <br /><span class="italic text-stone-500">Rodríguez</span>
+                        <i data-lucide="sparkles"
+                            class="absolute -left-12 -top-6 w-8 h-8 text-rose-300 animate-float print:hidden"></i>
+                    </h1>
+                    <p class="text-xl md:text-2xl font-light text-stone-600 max-w-lg">
+                        Strategic Marketing & Brand Manager. <br />
+                        <span class="font-medium text-stone-800">Content & Digital Strategist.</span>
+                    </p>
+                    <div class="flex gap-4 pt-4 print:hidden">
+                        <button onclick="scrollToSection('experiencia')"
+                            class="flex items-center gap-2 border-2 border-stone-900 bg-white px-6 py-3 rounded-full font-medium hover:bg-stone-900 hover:text-white transition-all hover:pr-4 group shadow-md hover:shadow-xl">
+                            Mi Trabajo <i data-lucide="arrow-right"
+                                class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+                    <div
+                        class="aspect-[4/5] bg-stone-200 rounded-2xl overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500 flex items-center justify-center relative group">
+                        <img src="./Portafolio_LIS_1.webp" alt="Lismarve Rodríguez"
+                            class="w-full h-full object-cover absolute inset-0 z-0 transition-transform duration-[20s] group-hover:scale-110"
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80';" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-stone-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none">
+                        </div>
+                    </div>
+
+                    <div class="absolute -bottom-6 -left-6 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-xl flex items-center gap-4 z-20 animate-float-delayed border border-white/50"
+                        data-aos="zoom-in" data-aos-delay="600">
+                        <div class="bg-rose-100 p-3 rounded-full text-rose-600 shadow-inner">
+                            <i data-lucide="star" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg leading-none">+140k</p>
+                            <p class="text-[10px] text-stone-500 uppercase tracking-widest mt-1">Comunidad Digital</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="flex justify-center mt-12 animate-bounce text-stone-400 print:hidden absolute bottom-0 left-1/2 -translate-x-1/2">
+                <i data-lucide="chevron-down" class="w-8 h-8 opacity-60"></i>
+            </div>
+        </section>
+
+        <!-- BIO / SOBRE MÍ -->
+        <section id="sobre-mi" class="bg-white p-10 md:p-16 rounded-3xl shadow-sm border border-stone-100 relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-stone-50 rounded-bl-full -z-0"></div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-stretch relative z-10">
+                <div class="flex flex-col justify-center space-y-8" data-aos="fade-right" data-aos-duration="1000">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-serif mb-2 relative inline-block">
+                            Conóceme
+                            <span class="absolute bottom-2 left-0 w-1/2 h-2 bg-rose-100 -z-10"></span>
+                        </h2>
+                        <div class="flex items-center gap-4 mt-4">
+                            <p class="text-stone-500 font-medium tracking-wide uppercase text-sm"><i
+                                    data-lucide="map-pin" class="w-4 h-4 inline mb-1"></i> Barcelona, España</p>
+                            <div class="flex gap-2 print:hidden border-l border-stone-300 pl-4">
+                                <a href="https://linkedin.com/in/lismarve-rodriguez" target="_blank" rel="noopener noreferrer"
+                                    class="p-2 bg-stone-100 rounded-full hover:bg-[#0077b5] hover:text-white text-[#0077b5] transition-colors hover:scale-110 duration-300">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                    </svg>
+                                </a>
+                                <a href="mailto:lismarver@gmail.com"
+                                    class="p-2 bg-stone-100 rounded-full hover:bg-stone-200 transition-colors hover:scale-110 duration-300">
+                                    <i data-lucide="mail" class="w-5 h-5 text-stone-700"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 text-lg font-light leading-relaxed text-stone-700">
+                        <p>
+                            Soy una <strong class="font-semibold text-stone-900">Estratega de Marketing y Marca</strong>
+                            con más de 6 años de experiencia liderando el ecosistema digital de marcas B2C y Retail.
+                        </p>
+                        <p>
+                            Mi especialidad radica en encontrar el punto exacto de intersección entre la <strong
+                                class="font-semibold text-stone-900">Creatividad Narrativa</strong> y las estrategias de
+                            crecimiento digital. Soy una líder de equipos multidisciplinares, con alta capacidad para la
+                            gestión de crisis en directo y la oratoria corporativa.
+                        </p>
+
+                        <div
+                            class="bg-stone-50 border border-stone-100 p-6 rounded-2xl relative overflow-hidden group hover:shadow-md transition-shadow duration-300">
+                            <i data-lucide="users"
+                                class="absolute -right-4 -bottom-4 w-24 h-24 text-stone-200/50 group-hover:scale-110 transition-transform duration-500"></i>
+
+                            <p class="font-serif font-bold text-stone-900 mb-2 flex items-center gap-2">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-rose-500"></i> Comunidad Orgánica
+                            </p>
+                            <p class="italic text-stone-600 relative z-10 text-base">
+                                Como creadora de contenido, he construido una sólida comunidad de más de <strong
+                                    class="font-semibold text-stone-900">140.000 seguidores (90k en TikTok y 50k en
+                                    Instagram)</strong>. Esto me otorga una visión nativa y estratégica del algoritmo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative h-full min-h-[400px] md:min-h-[500px]" data-aos="zoom-in-up"
+                    data-aos-duration="1000" data-aos-delay="200">
+                    <div class="w-full h-full relative">
+                        <div
+                            class="absolute inset-0 bg-stone-200 rounded-2xl transform translate-x-4 translate-y-4 print:hidden">
+                        </div>
+                        <img src="./Portafolio_LIS_2.webp" alt="Sobre Mí Lismarve"
+                            class="absolute inset-0 w-full h-full object-cover rounded-2xl shadow-sm border border-stone-100"
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80';" />
+                    </div>
+                    <div
+                        class="absolute -top-6 -right-6 bg-white p-3 rounded-full shadow-lg animate-spin-slow print:hidden">
+                        <i data-lucide="sun" class="w-8 h-8 text-stone-800"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCIA PROFESIONAL -->
+        <section id="experiencia" class="space-y-12">
+            <div class="text-center mb-16 relative" data-aos="fade-up" data-aos-duration="800">
+                <i data-lucide="focus" class="w-12 h-12 text-stone-300 mx-auto mb-4 animate-pulse"></i>
+                <h2 class="text-5xl font-serif mb-4">Experiencia Profesional</h2>
+                <p class="text-stone-500">Un recorrido por mi trayectoria en Retail, Medios y Agencias.</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Experiencia 1: Mar Herrera -->
+                <div class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-stone-200 relative overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 duration-300 group"
+                    data-aos="fade-up" data-aos-duration="1000">
+                    <div
+                        class="absolute top-0 right-0 bg-stone-900 text-white text-xs px-4 py-2 rounded-bl-xl font-medium tracking-wide">
+                        2020 - Actualidad
+                    </div>
+                    <div class="flex flex-col md:flex-row items-start gap-8">
+                        <div
+                            class="hidden md:flex bg-stone-50 border border-stone-100 p-5 rounded-2xl flex-shrink-0 group-hover:bg-stone-900 group-hover:text-white transition-colors duration-300">
+                            <i data-lucide="briefcase" class="w-8 h-8"></i>
+                        </div>
+                        <div class="w-full">
+                            <h3 class="text-2xl font-serif font-medium">Brand & Marketing Manager</h3>
+                            <p class="text-stone-500 font-medium mb-6 uppercase tracking-wider text-xs">Mar Herrera
+                                (Retail/Moda) • Barcelona</p>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <h4 class="font-semibold text-sm uppercase tracking-wider flex items-center gap-2">
+                                        <i data-lucide="camera" class="w-4 h-4 text-stone-400"></i> Creación de
+                                        Contenido 360°</h4>
+                                    <p class="text-sm text-stone-600">Ejecución integral de las campañas:
+                                        <strong>fotografía, grabación, edición de video y estrategia de
+                                            marketing</strong>, impulsando un incremento del 20% en ventas anuales.</p>
+                                </div>
+                                <div class="space-y-2">
+                                    <h4 class="font-semibold text-sm uppercase tracking-wider flex items-center gap-2">
+                                        <i data-lucide="bar-chart" class="w-4 h-4 text-stone-400"></i> Performance & BI
+                                    </h4>
+                                    <p class="text-sm text-stone-600">Gestión de presupuestos en Meta Ads garantizando
+                                        ROI positivo. Supervisión de equipo (5 pax) e implementación de KPIs.</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <a href="https://www.instagram.com/reel/DFiZDxEPdkD/?igsh=aGg1bXdwNnduN2Rm"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="block relative overflow-hidden rounded-xl h-48 bg-stone-200 shadow-sm border border-stone-100"
+                                    data-aos="zoom-in" data-aos-delay="100">
+                                    <img src="./MH_San_Valentin.webp" alt="Video Mar Herrera San Valentin"
+                                        class="object-cover w-full h-full transition-transform duration-[10s] hover:scale-125"
+                                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=500&q=80';" />
+                                    <div
+                                        class="absolute inset-0 bg-stone-900/30 flex items-center justify-center hover:bg-stone-900/50 transition-all duration-300 group/video">
+                                        <div
+                                            class="bg-white/20 backdrop-blur-sm p-4 rounded-full group-hover/video:scale-110 transition-transform">
+                                            <i data-lucide="play" class="text-white w-8 h-8 fill-current"></i>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="https://www.instagram.com/reel/DOMZcDYERMF/?igsh=MWlzem9pbnQ0dzJpbQ=="
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="block relative overflow-hidden rounded-xl h-48 bg-stone-200 shadow-sm border border-stone-100"
+                                    data-aos="zoom-in" data-aos-delay="200">
+                                    <img src="./MH_Picnic.webp" alt="Video Mar Herrera Picnic"
+                                        class="object-cover w-full h-full transition-transform duration-[10s] hover:scale-125"
+                                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=500&q=80';" />
+                                    <div
+                                        class="absolute inset-0 bg-stone-900/30 flex items-center justify-center hover:bg-stone-900/50 transition-all duration-300 group/video">
+                                        <div
+                                            class="bg-white/20 backdrop-blur-sm p-4 rounded-full group-hover/video:scale-110 transition-transform">
+                                            <i data-lucide="play" class="text-white w-8 h-8 fill-current"></i>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiencia 2: Canal i -->
+                <div class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-stone-200 relative overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 duration-300 group"
+                    data-aos="fade-up" data-aos-duration="1000">
+                    <div
+                        class="absolute top-0 right-0 bg-stone-200 text-stone-600 text-xs px-4 py-2 rounded-bl-xl font-medium tracking-wide">
+                        2022 - 2024
+                    </div>
+                    <div class="flex flex-col md:flex-row items-start gap-8">
+                        <div
+                            class="hidden md:flex bg-stone-50 border border-stone-100 p-5 rounded-2xl flex-shrink-0 group-hover:bg-stone-900 group-hover:text-white transition-colors duration-300">
+                            <i data-lucide="monitor-play" class="w-8 h-8"></i>
+                        </div>
+                        <div class="w-full">
+                            <h3 class="text-2xl font-serif font-medium">TV Host & Corporate Communication</h3>
+                            <p class="text-stone-500 font-medium mb-6 uppercase tracking-wider text-xs">Canal i
+                                (Media/Broadcasting)</p>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <h4 class="font-semibold text-sm uppercase tracking-wider flex items-center gap-2">
+                                        <i data-lucide="video" class="w-4 h-4 text-stone-400"></i> Portavocía & Crisis
+                                    </h4>
+                                    <p class="text-sm text-stone-600">Conducción de programa diario en vivo. Alta
+                                        capacidad de resolución de imprevistos y comunicación bajo presión.</p>
+                                </div>
+                                <div class="space-y-2">
+                                    <h4 class="font-semibold text-sm uppercase tracking-wider flex items-center gap-2">
+                                        <i data-lucide="briefcase" class="w-4 h-4 text-stone-400"></i> Relaciones
+                                        Públicas</h4>
+                                    <p class="text-sm text-stone-600">Liderazgo en la captación de anunciantes
+                                        estratégicos y patrocinadores mediante presentaciones en preventas.</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-8 grid grid-cols-3 gap-3 md:gap-4">
+                                <div class="overflow-hidden rounded-xl shadow-sm border border-stone-100"
+                                    data-aos="fade-up" data-aos-delay="100">
+                                    <img src="./Canal_i_1.webp" alt="Canal i 1"
+                                        class="object-cover w-full h-32 md:h-48 bg-stone-200 hover:scale-110 transition-transform duration-500 cursor-pointer"
+                                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1598555811370-d9c4c7940173?auto=format&fit=crop&w=400&q=80';" />
+                                </div>
+                                <div class="overflow-hidden rounded-xl shadow-sm border border-stone-100"
+                                    data-aos="fade-up" data-aos-delay="200">
+                                    <img src="./Canal_i_2.webp" alt="Canal i 2"
+                                        class="object-cover w-full h-32 md:h-48 bg-stone-200 hover:scale-110 transition-transform duration-500 cursor-pointer"
+                                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=400&q=80';" />
+                                </div>
+                                <div class="overflow-hidden rounded-xl shadow-sm border border-stone-100"
+                                    data-aos="fade-up" data-aos-delay="300">
+                                    <img src="./Canal_i_3.webp" alt="Canal i 3"
+                                        class="object-cover w-full h-32 md:h-48 bg-stone-200 hover:scale-110 transition-transform duration-500 cursor-pointer"
+                                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518113726522-83b54448dc3d?auto=format&fit=crop&w=400&q=80';" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiencia 3: Aktiva Brands -->
+                <div class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-stone-200 relative overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 duration-300 group"
+                    data-aos="fade-up" data-aos-duration="1000">
+                    <div
+                        class="absolute top-0 right-0 bg-stone-200 text-stone-600 text-xs px-4 py-2 rounded-bl-xl font-medium tracking-wide">
+                        2018 - 2020
+                    </div>
+                    <div class="flex flex-col md:flex-row items-start gap-8">
+                        <div
+                            class="hidden md:flex bg-stone-50 border border-stone-100 p-5 rounded-2xl flex-shrink-0 group-hover:bg-stone-900 group-hover:text-white transition-colors duration-300">
+                            <i data-lucide="pen-tool" class="w-8 h-8"></i>
+                        </div>
+                        <div class="w-full">
+                            <h3 class="text-2xl font-serif font-medium">Marketing Coordinator</h3>
+                            <p class="text-stone-500 font-medium mb-6 uppercase tracking-wider text-xs">Aktiva Brands -
+                                Grupo AKR</p>
+                            <p class="text-sm text-stone-600 max-w-3xl">
+                                Lideré planes de marketing 360° para marcas internacionales. Implementé flujos CRM
+                                (Constant Contact) mejorando el tráfico web y la retención vía SEO. Dirigí la estrategia
+                                de contenido y campañas pagas del equipo creativo.
+                            </p>
+
+                            <div
+                                class="mt-8 grid grid-cols-3 gap-6 items-center justify-items-center bg-stone-50 p-6 md:p-8 rounded-2xl border border-stone-100 transition-colors group-hover:bg-stone-100">
+                                <img src="./wilson-logo-black.webp" alt="Wilson"
+                                    class="max-h-10 md:max-h-14 opacity-50 hover:opacity-100 transition-all hover:scale-110 grayscale hover:grayscale-0"
+                                    data-aos="zoom-in" data-aos-delay="100"
+                                    onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Wilson_Sporting_Goods_logo.svg/1280px-Wilson_Sporting_Goods_logo.svg.webp';" />
+                                <img src="./logo_k6.webp" alt="K6 Fitness"
+                                    class="max-h-10 md:max-h-14 opacity-50 hover:opacity-100 transition-all hover:scale-110 grayscale hover:grayscale-0"
+                                    loading="lazy" data-aos="zoom-in" data-aos-delay="200"
+                                    onerror="this.onerror=null; this.style.visibility='hidden';" />
+                                <img src="./logo_ecology.webp" alt="Ecology"
+                                    class="max-h-10 md:max-h-14 opacity-50 hover:opacity-100 transition-all hover:scale-110 grayscale hover:grayscale-0"
+                                    loading="lazy" data-aos="zoom-in" data-aos-delay="300"
+                                    onerror="this.onerror=null; this.style.visibility='hidden';" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARCA PERSONAL (VIDEOS VIRALES) -->
+        <section
+            class="bg-stone-900 text-white p-10 md:p-16 rounded-3xl shadow-xl overflow-hidden relative print:bg-stone-900">
+            <div class="absolute -top-10 -right-10 opacity-10 animate-spin-slow">
+                <i data-lucide="compass" class="w-64 h-64"></i>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
+                <div class="space-y-6" data-aos="fade-right" data-aos-duration="1000">
+                    <div
+                        class="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full text-sm font-medium border border-white/20 shadow-sm backdrop-blur-sm">
+                        <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                        </svg>
+                        Content Creator
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-serif">Estratega de Contenido Viral</h2>
+                    <p class="text-stone-300 text-lg font-light leading-relaxed">
+                        Mi experiencia profesional se valida con mi propia marca personal. No solo diseño estrategias
+                        para corporaciones, sino que entiendo el ecosistema orgánico desde adentro.
+                    </p>
+
+                    <div class="flex gap-8 pt-4">
+                        <a href="https://www.tiktok.com/@lismarve" target="_blank" rel="noreferrer"
+                            class="bg-white/5 p-4 rounded-2xl border border-white/10 hover:bg-white/10 transition-all hover:-translate-y-1 hover:shadow-lg flex-1 flex flex-col justify-center items-center md:items-start text-center md:text-left group cursor-pointer">
+                            <p
+                                class="text-4xl font-bold font-serif text-rose-200 group-hover:text-white transition-colors">
+                                90k</p>
+                            <p class="text-stone-400 text-xs tracking-widest uppercase mt-2 flex items-center gap-2">
+                                <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
+                                    <path
+                                        d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                                </svg>
+                                TikTok
+                            </p>
+                        </a>
+                        <a href="https://www.instagram.com/lismarve/" target="_blank" rel="noreferrer"
+                            class="bg-white/5 p-4 rounded-2xl border border-white/10 hover:bg-white/10 transition-all hover:-translate-y-1 hover:shadow-lg flex-1 flex flex-col justify-center items-center md:items-start text-center md:text-left group cursor-pointer">
+                            <p
+                                class="text-4xl font-bold font-serif text-rose-200 group-hover:text-white transition-colors">
+                                50k</p>
+                            <p class="text-stone-400 text-xs tracking-widest uppercase mt-2 flex items-center gap-2">
+                                <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                                </svg>
+                                Instagram
+                            </p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 relative">
+                    <div class="bg-stone-800 aspect-[9/16] rounded-2xl overflow-hidden relative group border-2 border-stone-700/50 shadow-2xl"
+                        data-aos="slide-up" data-aos-duration="1200" data-aos-delay="200">
+                        <a href="https://vt.tiktok.com/ZSHQCBhFU/" target="_blank" rel="noreferrer"
+                            class="block w-full h-full relative">
+                            <img src="./Foto_Content_Creator_1.webp" alt="Portada Video TikTok"
+                                class="w-full h-full object-cover transition-transform duration-[15s] group-hover:scale-110 print:scale-100 print:transform-none"
+                                onerror="this.onerror=null; this.src='./Foto_Content_Creator_1.webp'; setTimeout(() => { if(!this.complete || this.naturalWidth === 0) this.src='./Foto_Content_Creator_1.webp'; }, 50);" />
+                            <div
+                                class="absolute inset-0 bg-stone-900/40 flex items-center justify-center group-hover:bg-stone-900/60 transition-all duration-300">
+                                <div
+                                    class="bg-white/20 backdrop-blur-md p-4 rounded-full group-hover:scale-110 transition-transform print:hidden">
+                                    <i data-lucide="play" class="text-white w-10 h-10 fill-current"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="bg-stone-800 aspect-[9/16] rounded-2xl overflow-hidden mt-12 relative group border-2 border-stone-700/50 shadow-2xl"
+                        data-aos="slide-up" data-aos-duration="1200" data-aos-delay="400">
+                        <a href="https://www.instagram.com/reel/DP4vloGCd_2/?igsh=dWs0YzZiaTQ4YjNi" target="_blank"
+                            rel="noreferrer" class="block w-full h-full relative">
+                            <img src="./Foto_Content_Creator_2.webp" alt="Portada Video Instagram"
+                                class="w-full h-full object-cover transition-transform duration-[15s] group-hover:scale-110 print:scale-100 print:transform-none"
+                                onerror="this.onerror=null; this.src='./Foto_Content_Creator_2.webp'; this.onerror=function(){ this.src='./Foto_Content_Creator_2.webp'; };" />
+                            <div
+                                class="absolute inset-0 bg-stone-900/40 flex items-center justify-center group-hover:bg-stone-900/60 transition-all duration-300">
+                                <div
+                                    class="bg-white/20 backdrop-blur-md p-4 rounded-full group-hover:scale-110 transition-transform print:hidden">
+                                    <i data-lucide="play" class="text-white w-10 h-10 fill-current"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER DE MARCAS (MARQUEE) -->
+        <section class="w-full relative overflow-hidden py-10 print:hidden" data-aos="fade-up">
+            <h3 class="text-center text-xs uppercase tracking-widest text-stone-400 font-semibold mb-8">Marcas que han
+                confiado en mí</h3>
+
+            <div
+                class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#fdfbf7] to-transparent z-10 pointer-events-none">
+            </div>
+            <div
+                class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#fdfbf7] to-transparent z-10 pointer-events-none">
+            </div>
+
+            <div class="marquee-container w-full overflow-hidden py-4">
+                <div class="marquee-content flex gap-12 md:gap-16 items-center px-4">
+                    <img src="./logo_victoria_secret.webp" alt="Victoria's Secret"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_loreal.webp" alt="L'Oreal"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_women_secret.webp" alt="Women's Secret"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_swarovski.webp" alt="Swarovski"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_ogx.webp" alt="OGX"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_haru.webp" alt="Haru"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_flips.webp" alt="Flips"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_polar.webp" alt="Polar"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_mango.webp" alt="Mango"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+
+                    <!-- Duplicados para el efecto infinito -->
+                    <img src="./logo_victoria_secret.webp" alt="Victoria's Secret"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_loreal.webp" alt="L'Oreal"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_women_secret.webp" alt="Women's Secret"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_swarovski.webp" alt="Swarovski"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_ogx.webp" alt="OGX"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_haru.webp" alt="Haru"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_flips.webp" alt="Flips"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_polar.webp" alt="Polar"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                    <img src="./logo_mango.webp" alt="Mango"
+                        class="h-10 md:h-12 w-24 md:w-32 object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all hover:scale-110"
+                        loading="lazy" onerror="this.onerror=null; this.style.visibility='hidden'; this.style.minWidth=this.offsetWidth+'px';" />
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS Y EDUCACIÓN -->
+        <section id="skills" class="grid md:grid-cols-2 gap-12">
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <h2 class="text-3xl font-serif mb-8 flex items-center gap-3">
+                    <span class="bg-stone-200 p-2 rounded-lg text-stone-700"><i data-lucide="code"
+                            class="w-6 h-6"></i></span>
+                    Technical Stack
+                </h2>
+
+                <div class="space-y-8">
+                    <div class="group">
+                        <h3
+                            class="font-semibold text-stone-400 uppercase tracking-widest text-xs mb-4 group-hover:text-stone-600 transition-colors">
+                            Estrategia & Management</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="bg-white border border-stone-200 px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:-translate-y-1 hover:shadow-md transition-all cursor-default">Social
+                                Ads (Meta)</span>
+                            <span
+                                class="bg-white border border-stone-200 px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:-translate-y-1 hover:shadow-md transition-all cursor-default">Visual
+                                Merchandising</span>
+                            <span
+                                class="bg-white border border-stone-200 px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:-translate-y-1 hover:shadow-md transition-all cursor-default">Gestión
+                                Financiera</span>
+                            <span
+                                class="bg-white border border-stone-200 px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:-translate-y-1 hover:shadow-md transition-all cursor-default">Estrategia
+                                de Marca</span>
+                        </div>
+                    </div>
+
+                    <div class="group">
+                        <h3
+                            class="font-semibold text-stone-400 uppercase tracking-widest text-xs mb-4 group-hover:text-stone-600 transition-colors">
+                            Herramientas</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="bg-stone-800 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:-translate-y-1 hover:shadow-md hover:bg-stone-700 transition-all cursor-default">Adobe
+                                Premiere</span>
+                            <span
+                                class="bg-stone-800 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:-translate-y-1 hover:shadow-md hover:bg-stone-700 transition-all cursor-default">Photoshop</span>
+                            <span
+                                class="bg-stone-800 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:-translate-y-1 hover:shadow-md hover:bg-stone-700 transition-all cursor-default">CapCut
+                                Pro</span>
+                            <span
+                                class="bg-stone-800 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:-translate-y-1 hover:shadow-md hover:bg-stone-700 transition-all cursor-default">CRM
+                                (Constant)</span>
+                            <span
+                                class="bg-stone-800 text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:-translate-y-1 hover:shadow-md hover:bg-stone-700 transition-all cursor-default">BI
+                                Tools</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-stone-400 uppercase tracking-widest text-xs mb-4">Soft Skills</h3>
+                        <p class="text-stone-700 leading-relaxed font-light">
+                            Comunicación Persuasiva <span class="text-rose-300">•</span> Oratoria Corporativa <span
+                                class="text-rose-300">•</span> Gestión de Crisis <span class="text-rose-300">•</span>
+                            Manejo de Stakeholders
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-stone-100" data-aos="fade-left"
+                data-aos-duration="1000" data-aos-delay="200">
+                <h2 class="text-2xl font-serif mb-8 relative inline-block">
+                    Formación Académica
+                    <span class="absolute bottom-1 left-0 w-1/3 h-2 bg-stone-100 -z-10"></span>
+                </h2>
+                <div class="space-y-8">
+                    <div class="relative pl-6 border-l border-stone-200 group">
+                        <div
+                            class="absolute w-3 h-3 bg-stone-800 rounded-full -left-[6.5px] top-1.5 group-hover:scale-150 transition-transform">
+                        </div>
+                        <h4 class="font-bold text-lg text-stone-900">Universitat de Barcelona (UB)</h4>
+                        <p class="text-stone-500 font-light mt-1">Postgrado en Marketing Digital, E-commerce y Social
+                            Media</p>
+                    </div>
+                    <div class="relative pl-6 border-l border-stone-200 group">
+                        <div
+                            class="absolute w-3 h-3 bg-stone-300 rounded-full -left-[6.5px] top-1.5 group-hover:scale-150 transition-transform group-hover:bg-rose-300">
+                        </div>
+                        <h4 class="font-bold text-lg text-stone-900">Univ. Católica Andrés Bello (UCAB)</h4>
+                        <p class="text-stone-500 font-light mt-1">Lic. en Comunicación Social (Mercadeo y Prod.
+                            Audiovisual)</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 border-t border-stone-100 pt-8">
+                    <h3 class="font-semibold text-stone-400 uppercase tracking-widest text-xs mb-6">Idiomas</h3>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="hover:-translate-y-1 transition-transform">
+                            <p class="font-bold text-lg text-stone-800">Español</p>
+                            <p class="text-[10px] text-stone-500 uppercase tracking-widest mt-1 font-medium">Nativo</p>
+                        </div>
+                        <div class="hover:-translate-y-1 transition-transform border-l border-stone-100">
+                            <p class="font-bold text-lg text-stone-800">Inglés</p>
+                            <p class="text-[10px] text-stone-500 uppercase tracking-widest mt-1 font-medium">B2 Avanzado
+                            </p>
+                        </div>
+                        <div class="hover:-translate-y-1 transition-transform border-l border-stone-100">
+                            <p class="font-bold text-lg text-stone-800">Portugués</p>
+                            <p class="text-[10px] text-stone-500 uppercase tracking-widest mt-1 font-medium">A2 Conv.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER / CONTACTO -->
+        <section id="contacto"
+            class="bg-stone-200 p-8 md:p-12 rounded-3xl text-center relative overflow-hidden mt-12 print:bg-stone-100"
+            data-aos="zoom-in" data-aos-duration="1200">
+            <!-- Imagen de Fondo y filtro -->
+            <img src="./contacto-bg.webp"
+                class="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-multiply pointer-events-none print:hidden"
+                onerror="this.style.display='none'" />
+
+            <div
+                class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none flex items-center justify-center overflow-hidden">
+                <span class="text-[25rem] font-serif font-bold text-stone-900 leading-none">LR</span>
+            </div>
+
+            <!-- Ilustraciones flotantes en footer -->
+            <i data-lucide="send"
+                class="absolute top-10 left-10 w-12 h-12 text-stone-400 opacity-50 animate-float print:hidden"></i>
+            <i data-lucide="zap"
+                class="absolute bottom-10 right-10 w-12 h-12 text-stone-400 opacity-50 animate-float-delayed print:hidden"></i>
+
+            <div class="relative z-10 max-w-2xl mx-auto">
+                <h2 class="text-5xl md:text-6xl font-serif font-medium mb-6 text-stone-900">¡Creemos juntos!</h2>
+                <p class="text-xl text-stone-700 mb-10 font-light">
+                    Si buscas una profesional que entienda tanto la estrategia de negocio como la ejecución creativa, me
+                    encantaría conectar contigo.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center items-stretch gap-4 mt-8 print:hidden">
+                    <!-- Correo -->
+                    <a href="mailto:lismarver@gmail.com" target="_blank"
+                        class="bg-white px-4 py-3 rounded-2xl shadow-sm border border-stone-200 flex items-center gap-3 hover:shadow-md hover:-translate-y-1 transition-all group w-full sm:w-auto">
+                        <div class="bg-stone-100 p-2 rounded-xl group-hover:bg-rose-100 transition-colors flex-shrink-0">
+                            <i data-lucide="mail"
+                                class="w-5 h-5 text-stone-600 group-hover:text-rose-600 transition-colors"></i>
+                        </div>
+                        <span class="text-stone-700 font-medium group-hover:text-stone-900 text-sm">lismarver@gmail.com</span>
+                    </a>
+
+                    <!-- Teléfono -->
+                    <a href="tel:+34613013036"
+                        class="bg-white px-4 py-3 rounded-2xl shadow-sm border border-stone-200 flex items-center gap-3 hover:shadow-md hover:-translate-y-1 transition-all group w-full sm:w-auto">
+                        <div class="bg-stone-100 p-2 rounded-xl group-hover:bg-rose-100 transition-colors flex-shrink-0">
+                            <i data-lucide="phone"
+                                class="w-5 h-5 text-stone-600 group-hover:text-rose-600 transition-colors"></i>
+                        </div>
+                        <span class="text-stone-700 font-medium group-hover:text-stone-900 text-sm">+34 613 013 036</span>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com/in/lismarve-rodriguez" target="_blank" rel="noopener noreferrer"
+                        class="bg-white px-4 py-3 rounded-2xl shadow-sm border border-stone-200 flex items-center gap-3 hover:shadow-md hover:-translate-y-1 transition-all group overflow-hidden relative w-full sm:w-auto">
+                        <div class="absolute inset-0 bg-[#0A66C2]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="bg-[#0A66C2]/10 p-2 rounded-xl group-hover:bg-[#0A66C2] transition-colors relative z-10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 fill-current text-[#0A66C2] group-hover:text-white transition-colors" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </div>
+                        <span class="text-stone-700 font-medium group-hover:text-[#0A66C2] relative z-10 text-sm">lismarve-rodriguez</span>
+                    </a>
+                </div>
+
+                <!-- Botón de CV (Web) -->
+                <div class="flex justify-center mt-5 mb-2 print:hidden">
+                    <a href="./CV_Lismarve_Rodriguez.pdf" target="_blank" rel="noopener noreferrer"
+                        class="bg-stone-900 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:-translate-y-0.5 hover:bg-stone-700 hover:shadow-lg transition-all flex items-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        CV
+                    </a>
+                </div>
+
+                <div class="mt-16 pt-8 border-t border-stone-300/50 flex flex-col items-center gap-6">
+                    <span class="text-stone-700 items-center gap-2 hidden print:flex font-medium">
+                        <i data-lucide="mail" class="w-5 h-5"></i> lismarver@gmail.com | +34 613 013 036
+                    </span>
+                    <p class="text-xs tracking-widest text-stone-400 uppercase mt-4 print:hidden">Lismarve Rodríguez ©
+                        2026</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts funcionales al final del Body -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar iconos de Lucide (Se encargan de las ilustraciones)
+        lucide.createIcons();
+
+        // Inicializar animaciones de scroll (AOS)
+        AOS.init({
+            once: true, // Animación solo la primera vez que se hace scroll
+            offset: 50, // Cuánto debes bajar (en px) para que se active
+            easing: 'ease-out-cubic',
+        });
+
+        // Función para scroll suave desde el menú
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Marquee infinito seamless — JS pixel-preciso
+        (function () {
+            var w = document.querySelector('.marquee-content');
+            if (!w) return;
+            w.style.animation = 'none';
+            var half = Math.floor(w.children.length / 2);
+            var px = 0, paused = false, SPEED = 0.55;
+            var c = w.closest('.marquee-container');
+            if (c) {
+                c.addEventListener('mouseenter', function () {
+                    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) paused = true;
+                });
+                c.addEventListener('mouseleave', function () { paused = false; });
+            }
+            function frame() {
+                if (!paused) {
+                    px += SPEED;
+                    var loop = w.children[half] ? w.children[half].offsetLeft : w.scrollWidth / 2;
+                    if (px >= loop) px -= loop;
+                    w.style.transform = 'translateX(-' + px + 'px)';
+                }
+                requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        })();
+    </script>
+
+    <!-- Translation Script -->
+    <script>
+        const translations = {
+    "Social Ads (Meta)": "Social Ads (Meta)",
+    "Idiomas": "Languages",
+    "PDF": "PDF",
+    "Mi especialidad radica en encontrar el punto exacto de intersección entre la": "My specialty lies in finding the exact intersection between",
+    "Univ. Católica Andrés Bello (UCAB)": "Andrés Bello Catholic University (UCAB)",
+    "Nativo": "Native",
+    "Hablemos": "Let's Talk",
+    "fotografía, grabación, edición de video y estrategia de marketing": "photography, recording, video editing, and marketing strategy",
+    "Estratega de Contenido Viral": "Viral Content Strategist",
+    "BI Tools": "BI Tools",
+    "TV Host & Corporate Communication": "TV Host & Corporate Communication",
+    "+140k": "+140k",
+    "140.000 seguidores (90k en TikTok y 50k en Instagram)": "140,000 followers (90k on TikTok and 50k on Instagram)",
+    "Technical Stack": "Technical Stack",
+    "Lideré planes de marketing 360° para marcas internacionales. Implementé flujos CRM (Constant Contact) mejorando el tráfico web y la retención vía SEO. Dirigí la estrategia de contenido y campañas pagas del equipo creativo.": "Led 360° marketing plans for international brands. Implemented CRM flows (Constant Contact) improving web traffic and retention via SEO. Directed the content strategy and paid campaigns of the creative team.",
+    "Formación Académica": "Academic Background",
+    "Español": "Spanish",
+    "LR.": "LR.",
+    "Postgrado en Marketing Digital, E-commerce y Social Media": "Postgraduate in Digital Marketing, E-commerce & Social Media",
+    "Performance & BI": "Performance & BI",
+    "Portavocía & Crisis": "Spokesperson & Crisis",
+    "LR": "LR",
+    "Un recorrido por mi trayectoria en Retail, Medios y Agencias.": "A journey through my career in Retail, Media, and Agencies.",
+    "Strategic Marketing & Brand Manager.": "Strategic Marketing & Brand Manager.",
+    "Comunicación Persuasiva": "Persuasive Communication",
+    "+34 613 013 036": "+34 613 013 036",
+    "Gestión de Crisis": "Crisis Management",
+    "con más de 6 años de experiencia liderando el ecosistema digital de marcas B2C y Retail.": "with over 6 years of experience leading the digital ecosystem of B2C and Retail brands.",
+    "Creatividad Narrativa": "Narrative Creativity",
+    ", impulsando un incremento del 20% en ventas anuales.": ", driving a 20% increase in annual sales.",
+    "Estratega de Marketing y Marca": "Marketing & Brand Strategist",
+    "Gestión Financiera": "Financial Management",
+    "Adobe Premiere": "Adobe Premiere",
+    "Portafolio 2026": "Portfolio 2026",
+    "2018 - 2020": "2018 - 2020",
+    "Conducción de programa diario en vivo. Alta capacidad de resolución de imprevistos y comunicación bajo presión.": "Hosting a daily live show. High capacity for resolving unforeseen events and communication under pressure.",
+    "Conóceme": "Get to know me",
+    "Gestión de presupuestos en Meta Ads garantizando ROI positivo. Supervisión de equipo (5 pax) e implementación de KPIs.": "Budget management in Meta Ads ensuring positive ROI. Team supervision (5 pax) and KPI implementation.",
+    "A2 Conv.": "A2 Conv.",
+    "Experiencia Profesional": "Professional Experience",
+    "Liderazgo en la captación de anunciantes estratégicos y patrocinadores mediante presentaciones en preventas.": "Leadership in capturing strategic advertisers and sponsors through pre-sale presentations.",
+    "2022 - 2024": "2022 - 2024",
+    "lismarve-rodriguez": "lismarve-rodriguez",
+    "Skills": "Skills",
+    "Creación de Contenido 360°": "360° Content Creation",
+    "Inicio": "Home",
+    "Rodríguez": "Rodríguez",
+    "Ejecución integral de las campañas:": "Comprehensive execution of campaigns:",
+    "Lismarve": "Lismarve",
+    "Relaciones Públicas": "Public Relations",
+    "Photoshop": "Photoshop",
+    "Content Creator": "Content Creator",
+    "Inglés": "English",
+    "Mi experiencia profesional se valida con mi propia marca personal. No solo diseño estrategias para corporaciones, sino que entiendo el ecosistema orgánico desde adentro.": "My professional experience is validated by my own personal brand. I not only design strategies for corporations, but I understand the organic ecosystem from the inside.",
+    "Sobre Mí": "About Me",
+    "lismarver@gmail.com | +34 613 013 036": "lismarver@gmail.com | +34 613 013 036",
+    "¡Creemos juntos!": "Let's create together!",
+    "lismarver@gmail.com": "lismarver@gmail.com",
+    "Contacto": "Contact",
+    "Marketing Coordinator": "Marketing Coordinator",
+    "Visual Merchandising": "Visual Merchandising",
+    "Universitat de Barcelona (UB)": "University of Barcelona (UB)",
+    "Estrategia & Management": "Strategy & Management",
+    "Soy una": "I am a",
+    "Estrategia de Marca": "Brand Strategy",
+    "Lismarve Rodríguez - Portafolio": "Lismarve Rodríguez - Portfolio",
+    "Aktiva Brands - Grupo AKR": "Aktiva Brands - AKR Group",
+    "Comunidad Digital": "Digital Community",
+    "50k": "50k",
+    "Oratoria Corporativa": "Corporate Public Speaking",
+    "Brand & Marketing Manager": "Brand & Marketing Manager",
+    "Marcas que han confiado en mí": "Brands that have trusted me",
+    "Como creadora de contenido, he construido una sólida comunidad de más de": "As a content creator, I have built a solid community of over",
+    "Canal i (Media/Broadcasting)": "Canal i (Media/Broadcasting)",
+    "CV": "CV",
+    "B2 Avanzado": "B2 Advanced",
+    ". Esto me otorga una visión nativa y estratégica del algoritmo.": ". This gives me a native and strategic vision of the algorithm.",
+    "Si buscas una profesional que entienda tanto la estrategia de negocio como la ejecución creativa, me encantaría conectar contigo.": "If you are looking for a professional who understands both business strategy and creative execution, I would love to connect with you.",
+    "Soft Skills": "Soft Skills",
+    "90k": "90k",
+    "Comunidad Orgánica": "Organic Community",
+    "Portugués": "Portuguese",
+    "CapCut Pro": "CapCut Pro",
+    "Instagram": "Instagram",
+    "Manejo de Stakeholders": "Stakeholder Management",
+    "Experiencia": "Experience",
+    "y las estrategias de crecimiento digital. Soy una líder de equipos multidisciplinares, con alta capacidad para la gestión de crisis en directo y la oratoria corporativa.": "and digital growth strategies. I am a leader of multidisciplinary teams, with a high capacity for live crisis management and corporate speaking.",
+    "Content & Digital Strategist.": "Content & Digital Strategist.",
+    "Mi Trabajo": "My Work",
+    "Lismarve Rodríguez © 2026": "Lismarve Rodríguez © 2026",
+    "Lic. en Comunicación Social (Mercadeo y Prod. Audiovisual)": "Bachelor's in Social Communication (Marketing & Audiovisual Prod.)",
+    "2020 - Actualidad": "2020 - Present",
+    "Barcelona, España": "Barcelona, Spain",
+    "TikTok": "TikTok",
+    "Mar Herrera (Retail/Moda) • Barcelona": "Mar Herrera (Retail/Fashion) • Barcelona",
+    "Herramientas": "Tools",
+    "CRM (Constant)": "CRM (Constant)",
+    "Lismarve Rodríguez": "Lismarve Rodríguez"
+};
+        
+        let currentLang = 'es';
+        
+        // Store original text
+        function storeOriginalTexts() {
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+            let node;
+            while (node = walker.nextNode()) {
+                const text = node.nodeValue;
+                const norm = text.replace(/\s+/g, ' ').trim();
+                if (norm && translations[norm]) {
+                    node._originalText = text;
+                    node._normText = norm;
+                }
+            }
+        }
+
+        function toggleLanguage() {
+            const btn = document.getElementById('lang-toggle');
+            if (currentLang === 'es') {
+                currentLang = 'en';
+                btn.textContent = 'ES';
+                translateTo('en');
+            } else {
+                currentLang = 'es';
+                btn.textContent = 'EN';
+                translateTo('es');
+            }
+        }
+
+        function translateTo(lang) {
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+            let node;
+            while (node = walker.nextNode()) {
+                if (node._originalText) {
+                    if (lang === 'en') {
+                        // We need to keep leading/trailing spaces from the original text if possible
+                        // A simple way is to replace the core text but keep the whitespace
+                        const translated = translations[node._normText];
+                        const match = node._originalText.match(/^(\s*)([\s\S]*?)(\s*)$/);
+                        if (match) {
+                            node.nodeValue = match[1] + translated + match[3];
+                        } else {
+                            node.nodeValue = translated;
+                        }
+                    } else {
+                        node.nodeValue = node._originalText;
+                    }
+                }
+            }
+            
+            // Also translate the title
+            if (lang === 'en') {
+                document.title = "Lismarve Rodríguez - Portfolio";
+            } else {
+                document.title = "Lismarve Rodríguez - Portafolio";
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', storeOriginalTexts);
+    </script>
+</body>
+
+
+</html>
